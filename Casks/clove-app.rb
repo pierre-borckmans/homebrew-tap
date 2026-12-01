@@ -1,8 +1,8 @@
 # Rendered by .github/workflows/release.yml in pierre-borckmans/clove.
 # Edit packaging/homebrew/clove-app.rb.in there, not this file.
 cask "clove-app" do
-  version "0.1.37"
-  sha256 "a127e2d9cdfef3ee64a2e62d6c4a7fcc8dc322c12138241888cfc6b744d280bb"
+  version "0.1.38"
+  sha256 "6b48a3ce04460e573264bf69b670883614d008f300fe2623a1100e02b68b5b05"
 
   url "https://github.com/pierre-borckmans/clove/releases/download/v#{version}/clove-app-v#{version}-universal.dmg"
   name "clove"
