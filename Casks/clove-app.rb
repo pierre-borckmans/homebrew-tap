@@ -1,26 +1,61 @@
 # Rendered by .github/workflows/release.yml in pierre-borckmans/clove.
 # Edit packaging/homebrew/clove-app.rb.in there, not this file.
 cask "clove-app" do
-  version "0.1.48"
-  sha256 "5c92b8ed9b22e2a1a629fcfef60d9d8c8b8d8262959459b41a1e494ddc903979"
+  arch arm: "aarch64", intel: "x86_64"
 
-  url "https://github.com/pierre-borckmans/clove/releases/download/v#{version}/clove-app-v#{version}-universal.dmg"
+  sha256 arm:          "49e885cda7d4c024ef050e1db2cbea29294b104015c681a864ae9cd246636631",
+         intel:        "49e885cda7d4c024ef050e1db2cbea29294b104015c681a864ae9cd246636631",
+         arm64_linux:  "c37ad51631002d02e635ccec14541320ca991d69d6864fe5383f8647f5c8bcba",
+         x86_64_linux: "39a446c730ddd0dc9690a2f120c07bd29871e314eda66f4f89881a68a33d9218"
+
+  on_macos do
+    version "0.1.49"
+
+    url "https://github.com/pierre-borckmans/clove/releases/download/v#{version}/clove-app-v#{version}-universal.dmg"
+
+    depends_on macos: :ventura
+
+    app "clove.app"
+
+    # Clones and golden images live in ~/.clove and the repos' clone folders;
+    # removing the app never touches them.
+    zap trash: [
+      "~/Library/Application Support/dev.clove.desktop",
+      "~/Library/Caches/dev.clove.desktop",
+      "~/Library/Preferences/dev.clove.desktop.plist",
+      "~/Library/WebKit/dev.clove.desktop",
+    ]
+  end
+  on_linux do
+    # Behind macOS when a release's Linux build failed: the last one that built.
+    version "0.1.49"
+
+    url "https://github.com/pierre-borckmans/clove/releases/download/v#{version}/clove-app-v#{version}-#{arch}.AppImage"
+
+    app_image "clove-app-v#{version}-#{arch}.AppImage", target: "clove.AppImage"
+
+    zap trash: [
+      "~/.cache/dev.clove.desktop",
+      "~/.config/dev.clove.desktop",
+      "~/.local/share/dev.clove.desktop",
+    ]
+
+    caveats <<~EOS
+      Running the AppImage requires FUSE 2 on the host (`sudo apt install libfuse2`
+      on Ubuntu/Debian, `fuse`/`fuse-libs` on Fedora/Arch), or set
+      APPIMAGE_EXTRACT_AND_RUN=1 to run without FUSE.
+
+      clove also requires `btrfs-progs` from your distribution.
+
+      On vanilla GNOME, the AppIndicator extension is needed to display the
+      tray icon (re-launching from the app launcher still restores the window).
+    EOS
+  end
+
   name "clove"
-  desc "Menu-bar app for clove, copy-on-write git worktrees"
+  desc "Desktop app for clove, copy-on-write git worktrees"
   homepage "https://github.com/pierre-borckmans/clove"
 
-  depends_on macos: :ventura
   # The background service and agent hooks run the CLI.
   depends_on formula: "pierre-borckmans/tap/clove"
-
-  app "clove.app"
-
-  # Clones and golden images live in ~/.clove and the repos' clone folders;
-  # removing the app never touches them.
-  zap trash: [
-    "~/Library/Application Support/dev.clove.desktop",
-    "~/Library/Caches/dev.clove.desktop",
-    "~/Library/Preferences/dev.clove.desktop.plist",
-    "~/Library/WebKit/dev.clove.desktop",
-  ]
 end
