@@ -3,13 +3,13 @@
 cask "clove-app" do
   arch arm: "aarch64", intel: "x86_64"
 
-  sha256 arm:          "089d15e6eb3bd5588ea36a660e65f5edc1168d1fe7c96b73950ac28174a3ae4a",
-         intel:        "089d15e6eb3bd5588ea36a660e65f5edc1168d1fe7c96b73950ac28174a3ae4a",
-         arm64_linux:  "3b4b4e83f042466825c101b8f821ebf01d4d3176dc90244801aa1516e840edfa",
-         x86_64_linux: "7e9d84453e76eadc8475b705467e166d2ccc4623b0707bd00cb62d7fad6aea1e"
+  sha256 arm:          "954aff47c5fbfa0ab0f71cc2ed1b6c7f205baaf82976b27f304141d54b9f38cb",
+         intel:        "954aff47c5fbfa0ab0f71cc2ed1b6c7f205baaf82976b27f304141d54b9f38cb",
+         arm64_linux:  "ae4a12a13efa7ce6d0348bd948d158b2bb0dffd5b738786a9c965b9e2f7e66e7",
+         x86_64_linux: "cc0bb26dce9d26e0815f4037df0f3352bd12b7f6e97560f1ac3a78a53bf86407"
 
   on_macos do
-    version "0.1.54"
+    version "0.1.55"
 
     url "https://github.com/pierre-borckmans/clove/releases/download/v#{version}/clove-app-v#{version}-universal.dmg"
 
@@ -28,7 +28,7 @@ cask "clove-app" do
   end
   on_linux do
     # Behind macOS when a release's Linux build failed: the last one that built.
-    version "0.1.54"
+    version "0.1.55"
 
     url "https://github.com/pierre-borckmans/clove/releases/download/v#{version}/clove-app-v#{version}-#{arch}.AppImage"
 
