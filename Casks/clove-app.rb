@@ -3,13 +3,13 @@
 cask "clove-app" do
   arch arm: "aarch64", intel: "x86_64"
 
-  sha256 arm:          "7c2c00d355251d528edcfc7f32e17bcd1fdbbd37a659181fa4aec2718ede4ec3",
-         intel:        "7c2c00d355251d528edcfc7f32e17bcd1fdbbd37a659181fa4aec2718ede4ec3",
+  sha256 arm:          "172888f416c0bc9e0a8213d3d9680da9502a492fd3de8e44b2700a295c304406",
+         intel:        "172888f416c0bc9e0a8213d3d9680da9502a492fd3de8e44b2700a295c304406",
          arm64_linux:  "124202951c166acda45b2d00c17bcec10f05c1d410c983aa9440b7d708e0d156",
          x86_64_linux: "67131ae7917b894dea0b3b53b199fc11f48a9db3ef83a3485c6652b2e2de658a"
 
   on_macos do
-    version "0.1.66"
+    version "0.1.67"
 
     url "https://github.com/pierre-borckmans/clove/releases/download/v#{version}/clove-app-v#{version}-universal.dmg"
 
