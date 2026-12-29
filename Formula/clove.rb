@@ -7,23 +7,23 @@ class Clove < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/pierre-borckmans/clove/releases/download/v0.1.69/clove-v0.1.69-aarch64-apple-darwin.tar.gz"
-      sha256 "679adaf85cf0824986877e060689b47782f714ae997aeb05d32faf4801a0949c"
+      url "https://github.com/pierre-borckmans/clove/releases/download/v0.1.70/clove-v0.1.70-aarch64-apple-darwin.tar.gz"
+      sha256 "0f6226c749c2ef5aea876fc9041d316b4d0918b0c092847fbe66c41603e44e02"
     end
     on_intel do
-      url "https://github.com/pierre-borckmans/clove/releases/download/v0.1.69/clove-v0.1.69-x86_64-apple-darwin.tar.gz"
-      sha256 "72eb9ebb1ddef472d9aaf851950633ba1a4524f816eeeb2eb6122bb1600111c2"
+      url "https://github.com/pierre-borckmans/clove/releases/download/v0.1.70/clove-v0.1.70-x86_64-apple-darwin.tar.gz"
+      sha256 "26934e4d7e3d0433322cbc45d47643c82511f63fc03497eb732b3d187d31c9e6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/pierre-borckmans/clove/releases/download/v0.1.69/clove-v0.1.69-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "22b5e9933ab60cd25b9bf0c7772334077b984a89d2b3cd48eeb444e0742c5809"
+      url "https://github.com/pierre-borckmans/clove/releases/download/v0.1.70/clove-v0.1.70-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "13f9edeb4dd8dd0d60c0e0e3eb651af81c3bbb0972c140f24a30904710b59726"
     end
     on_intel do
-      url "https://github.com/pierre-borckmans/clove/releases/download/v0.1.69/clove-v0.1.69-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1de8ab626b40b3559e9324bfb0e4af9f1bfe378eb68b43d4ff61ccf007c418bd"
+      url "https://github.com/pierre-borckmans/clove/releases/download/v0.1.70/clove-v0.1.70-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "c6ee91e04e6a97291a8e1fbd133846cea8075d095f2f249cef1d12b5c1cf8d8f"
     end
   end
 
